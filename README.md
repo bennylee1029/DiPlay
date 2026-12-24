@@ -10,6 +10,12 @@
 
 ![DiPlay home](site/assets/home.png)
 
+## Personal integration branch
+
+This source-only branch is based on DiPlay 0.2.23 and adds **Force CarPlay video support (experimental)** (2026-12-25). The switch is off by default. Changes take effect on the next CarPlay connection.
+
+**Enable and test it only while the vehicle is safely parked.** While enabled, the switch bypasses the vehicle gear check used by parked video. Disable it before driving. This integrated version has not been tested in a vehicle.
+
 ## 0.2.23 — public preview
 
 Install on the **car**, not the iPhone. No jailbreak, dongle, Mac, account or authentication server is required for use. Core CarPlay does not require ADB; optional dashboard, battery, wheel-speed and parked-video features do. Your head unit must permit APK installation. The APK supports Android 7.0+ (API 24); on Android 7.0–8.1, wired CarPlay is confirmed on one car and wireless is not yet confirmed on a vehicle. Wireless supports Wi-Fi Direct, the car’s existing hotspot or Existing Wi-Fi / Same LAN. Android 7.0–9 Wi-Fi Direct uses a firmware-dependent legacy path with generated group credentials and unverified requested frequency; see [Android 9 Wi-Fi Direct](docs/ANDROID9_WIFI_DIRECT.md). Android 10+ verifies its negotiated group frequency.
