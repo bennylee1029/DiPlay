@@ -37,13 +37,15 @@ interface CarPlayVideoListener {
 
 /**
  * Keeps [VideoInCar.allowed] in step with the car: allowed only while the gear reads P, so an unknown
- * gear (no ADB) keeps video off. Changes go to [onChanged].
+ * gear (no ADB) keeps video off. The connection-scoped override skips gear reads.
+ * Changes go to [onChanged].
  */
 internal class VideoInCarGate(
     private val readParked: () -> Boolean?,
     private val onChanged: (Boolean) -> Unit,
     private val onObserved: (parked: Boolean?, reason: String?) -> Unit = { _, _ -> },
     private val unreadableReason: () -> String? = { null },
+    private val forceVideoInCar: Boolean = false,
 ) : Closeable {
     @Volatile private var closed = false
     private var observed = false
@@ -51,6 +53,10 @@ internal class VideoInCarGate(
     private var lastReason: String? = null
 
     fun start() {
+        if (forceVideoInCar) {
+            update(null)
+            return
+        }
         Thread({
             while (!closed) {
                 val reading = runCatching(readParked)
@@ -72,13 +78,13 @@ internal class VideoInCarGate(
 
     /** [reason] says why [parked] is null; a new reason for an unreadable gear is a new observation. */
     internal fun update(parked: Boolean?, reason: String? = null) {
-        if (!observed || parked != lastParked || reason != lastReason) {
+        if (!forceVideoInCar && (!observed || parked != lastParked || reason != lastReason)) {
             observed = true
             lastParked = parked
             lastReason = reason
             onObserved(parked, reason)
         }
-        val allowed = parked == true
+        val allowed = forceVideoInCar || parked == true
         if (allowed == VideoInCar.allowed || closed) return
         VideoInCar.allowed = allowed
         onChanged(allowed)

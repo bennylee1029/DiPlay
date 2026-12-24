@@ -645,6 +645,7 @@ class CarPlayController(
                 .also { it.start() }
         }
         videoListener?.let { listener ->
+            if (airPlayConfig.forceVideoInCar) debugLog("video in car force=true")
             videoGate = VideoInCarGate(
                 readParked = listener::readParked,
                 onChanged = { allowed ->
@@ -659,6 +660,7 @@ class CarPlayController(
                         .onFailure { Log.w(IphoneCarPlayConfiguration.TAG, "gear observer failed", it) }
                 },
                 unreadableReason = listener::gearUnreadableReason,
+                forceVideoInCar = airPlayConfig.forceVideoInCar,
             ).also { it.start() }
         }
         if (config.transport == CarPlayTransport.WIRED) {

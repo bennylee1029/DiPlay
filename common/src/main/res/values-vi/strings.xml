@@ -612,6 +612,8 @@
     <string name="wheel_speed_for_tunnels_description">Khi bật Gửi vị trí cho iPhone, DiPlay còn gửi tốc độ bánh xe và số của xe, để Apple Maps có thể tiếp tục cập nhật vị trí của bạn trong hầm và bãi đỗ xe. Kết nối lại CarPlay. Cần ADB qua mạng trên hệ thống giải trí.</string>
     <string name="video_while_parked">Video khi đỗ xe</string>
     <string name="video_while_parked_description">iOS 27: video bạn gửi tới CarPlay trên iPhone sẽ phát trên màn hình xe khi xe ở số P. Trình phát đóng lại khi bạn chuyển khỏi số P; không có ADB thì video vẫn tắt và iPhone chỉ phát âm thanh. Video HTTPS thông thường (ví dụ từ Safari) phát được; video được bảo vệ bằng FairPlay, như Apple TV+, cần bộ thu được cấp phép và không phát được ở đây. Kết nối lại CarPlay. Cần ADB qua mạng trên hệ thống giải trí.</string>
+    <string name="settings_force_video_in_car">Buộc bật hỗ trợ video CarPlay (thử nghiệm)</string>
+    <string name="settings_force_video_in_car_description">Báo cho iPhone rằng CarPlay hỗ trợ video và cho phép phát mà không cần kiểm tra vị trí cần số hoặc dùng ADB. Chỉ bật khi xe đã đỗ an toàn. Tùy chọn này ghi đè giới hạn chỉ phát video khi đỗ xe trên BYD. Có hiệu lực từ lần kết nối tiếp theo. Khả năng phát còn tùy vào iOS và ứng dụng video.</string>
     <string name="settings_video_use_iphone_network">Dùng mạng iPhone cho video (thử nghiệm)</string>
     <string name="settings_video_use_iphone_network_description">Tải video phát trực tuyến qua kết nối Internet của iPhone và có thể dùng dữ liệu di động của iPhone. Video dạng một tệp vẫn dùng kết nối của hệ thống giải trí. Nếu luồng nào không phát được theo cách này, hãy tắt tùy chọn. Áp dụng từ video tiếp theo bạn mở.</string>
     <string name="cluster_song">Bài hát trên cụm đồng hồ</string>
