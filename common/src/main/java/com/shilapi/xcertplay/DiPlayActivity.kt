@@ -2298,19 +2298,19 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 AirPlayPersistence.saveLowLatencyDecoder(this, it)
                 markReconnectNeeded()
             }
-            toggle(card, getString(R.string.settings_force_video_in_car),
-                getString(R.string.settings_force_video_in_car_description),
-                AirPlayPersistence.loadForceVideoInCar(this)) {
-                AirPlayPersistence.saveForceVideoInCar(this, it)
-                markReconnectNeeded()
-                render()
-            }
             if (BydOutputSettings.videoWhileParked(this) || AirPlayPersistence.loadForceVideoInCar(this)) {
                 toggle(card, getString(R.string.settings_video_use_iphone_network),
                     getString(R.string.settings_video_use_iphone_network_description),
                     AirPlayPersistence.loadVideoUseIphoneNetwork(this)) {
                     AirPlayPersistence.saveVideoUseIphoneNetwork(this, it)
                 }
+            }
+            toggle(card, getString(R.string.settings_force_video_in_car),
+                getString(R.string.settings_force_video_in_car_description),
+                AirPlayPersistence.loadForceVideoInCar(this)) {
+                AirPlayPersistence.saveForceVideoInCar(this, it)
+                markReconnectNeeded()
+                render()
             }
             // One switch for slow head units: it also moves the Direct video output toggle above,
             // so re-render to show its new state instead of leaving it stale.
